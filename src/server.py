@@ -43,7 +43,8 @@ state = {
     "cpu": [0.0] * psutil.cpu_count(), "cpu_hist": collections.deque(maxlen=10),
     "lat": collections.deque(maxlen=30), "done_at": collections.deque(maxlen=30), "busy": collections.deque(maxlen=30),
     "last_cycle": None, "count": 0, "load_s": None,
-    "cam_choice": camera.load_settings().get("choice", "auto"), "cams": [], "sim_active": False,
+    "cam_choice": os.environ.get("CAMERA") or camera.load_settings().get("choice", "auto"), "cams": [],
+    "sim_active": False,
 }
 proc = psutil.Process()
 depth_runners = {}
@@ -74,8 +75,8 @@ def wanted_source() -> str | None:
     choice = state["cam_choice"]
     if choice == "test":
         return "test"
-    if choice != "auto" and any(c["id"] == choice for c in cams):
-        return choice
+    if choice != "auto" and (any(c["id"] == choice for c in cams) or (choice.startswith("/dev/") and os.path.exists(choice))):
+        return choice                      # a listed camera, or a device path given with CAMERA=/dev/videoN
     return cams[0]["id"] if cams else None   # auto (or the chosen camera is unplugged); discover() sorts pi first
 
 

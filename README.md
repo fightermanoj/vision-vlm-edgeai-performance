@@ -118,6 +118,44 @@ All three give the same depth (within a few millimetres).
 
 **So the GPU is useful as a second worker, not as a speed-up.**
 
+## All models at once (live)
+
+The dashboard mode **All models (live)** runs three models on the newest camera frame at the same time:
+object boxes drawn on the video, FastDepth 160x128 beside it, and a Mirage caption under it every ~4 s.
+Each model takes the newest frame when it is ready, so a slow model never holds back a fast one.
+
+How the camera feed stays cheap:
+- The camera is opened in MJPEG mode with `CAP_PROP_CONVERT_RGB=0`, so OpenCV hands over the JPEG bytes.
+  The video stream forwards those bytes unchanged (no decode, no re-encode). Boxes and labels are drawn in
+  the browser on top of it.
+- The models decode only the newest frame, at half size (`IMREAD_REDUCED_COLOR_2`, 1280x720 to 640x360):
+  about 7 ms.
+- Mirage runs in its own process pinned to cores 2-3 (its thread count is fixed when it loads), so it
+  can't take the cores the detector needs.
+
+Detector: **NanoDet-m** (COCO, 80 classes, 320 px, ncnn). Arduino App Lab's own detector for the UNO Q (the Edge
+Impulse "General purpose object detection - YoloX nano", 416 px, copied out of the App Lab image by
+`download_models.sh`) runs at only 2.1 fps here (468 ms per frame), so it is a selectable option, not the default.
+The App Lab face detector ("Lightweight-Face-Detection", 320x256) is also selectable: 147 ms per frame.
+
+Splits, 2 minutes each, measured on the UNO Q with the 1280x720 test clip at 30 fps (no camera was plugged in;
+`src/bench_live.py`, raw numbers in `results/live_splits.json`):
+
+| Split | Boxes | Depth | Mirage captions | CPU | SoC temp (max) |
+|---|---|---|---|---|---|
+| **A** (default): detector CPU (2 cores), FastDepth GPU, Mirage CPU (2 cores) | **12.0 fps** (77 ms) | 3.1 fps (300 ms) | 1 per 4 s (2.5 s each) | 74% | 73 °C |
+| B: all on CPU (FastDepth ncnn 1 thread) | 2.4 fps (411 ms) | 12.4 fps (59 ms) | 1 per 4 s (2.7 s) | 87% | 71 °C |
+| C: detector GPU, FastDepth CPU (2 threads) | 3.6 fps (269 ms) | 15.5 fps (45 ms) | 1 per 4 s (2.5 s) | 73% | 73 °C |
+
+Split A gives the smoothest boxes, so it is the default; B and C are buttons on the page. In B, FastDepth on the
+same two cores runs as fast as it can and starves the detector. The GPU helps here only as a place to park the
+model you care least about.
+
+Cameras: the dashboard picks the **drone camera** (a Raspberry Pi Zero 2 W + IMX519 acting as a USB webcam:
+"UVC Camera" / "Pi Webcam", MJPEG 1280x720 at 30 fps) when it is plugged in. Otherwise it uses the Logitech C270
+in its best MJPEG mode. It rescans every 5 s, so the drone camera is picked up when it finishes booting (~30-40 s).
+You can also pick a camera, rotate (0/90/180/270) and flip on the page (saved in `config.json`).
+
 ## Run it yourself
 
 On an Arduino UNO Q (or any 64-bit ARM Linux board with a USB webcam):
@@ -133,7 +171,8 @@ Then open `http://<board-ip>:8000` (or `http://<hostname>.local:8000`) in a brow
 Press **Start**, pick a model, and pick a rate limit. Press **Stop** to turn the model and the webcam off.
 
 - The first start downloads Mirage (about 22 MB). `install.sh` downloads MiDaS and Depth Anything (about 95 MB).
-- The webcam is found automatically. To pick one, run `CAMERA=/dev/video0 ./run.sh`.
+- The webcam is found automatically (drone camera first, then the C270). Pick one on the page, or start with `CAMERA=/dev/video0 ./run.sh`.
+- No camera? Pick **Test clip** on the page (it loops the images in `models/testclip/`).
 - To use another port, run `PORT=8080 ./run.sh`.
 
 Run the benchmarks (results go into `results/`):
@@ -144,6 +183,7 @@ cd src
 ../venv/bin/python bench_depth.py
 ../venv/bin/python bench_gpu.py
 ../venv/bin/python bench_mirage_gpu_depth.py
+../venv/bin/python bench_live.py        # dashboard running, live splits A/B/C
 ```
 
 Add `RUNS=5` in front of any of them for a quicker run.
@@ -158,6 +198,10 @@ vision-vlm-edgeai-performance/
 ├── requirements.txt
 ├── src/
 │   ├── server.py               dashboard backend
+│   ├── camera.py               camera discovery, raw MJPEG capture, rotate/flip settings
+│   ├── live.py                 All models (live): detector + depth + Mirage workers, splits
+│   ├── detectors.py            NanoDet (ncnn) and the App Lab Edge Impulse detectors
+│   ├── bench_live.py           live splits benchmark
 │   ├── index.html              dashboard page
 │   ├── depth.py                loads and runs the depth models
 │   ├── common.py               camera, timing and temperature helpers
@@ -166,6 +210,7 @@ vision-vlm-edgeai-performance/
 │   ├── bench_gpu.py            CPU vs GPU benchmark
 │   └── bench_mirage_gpu_depth.py   Mirage + GPU depth at the same time
 ├── models/fastdepth/           FastDepth models (ONNX, TFLite, ncnn)
+├── models/nanodet/             NanoDet-m (ncnn)
 ├── results/                    raw benchmark results (JSON)
 └── images/
 ```
@@ -181,4 +226,6 @@ The models have their own licenses:
 | Mirage | Apache-2.0 | [Cactus-Compute/mirage](https://huggingface.co/Cactus-Compute/mirage) |
 | FastDepth | MIT | [dwofk/fast-depth](https://github.com/dwofk/fast-depth), converted by [PINTO model zoo](https://github.com/PINTO0309/PINTO_model_zoo/tree/main/146_FastDepth) |
 | MiDaS v2.1 small | MIT | [isl-org/MiDaS](https://github.com/isl-org/MiDaS) |
+| NanoDet-m | Apache-2.0 | [RangiLyu/nanodet](https://github.com/RangiLyu/nanodet), ncnn files from [nihui/ncnn-assets](https://github.com/nihui/ncnn-assets) |
+| YOLOX-nano, Lightweight Face Detection (Edge Impulse .eim) | see App Lab | shipped with Arduino App Lab; copied from its runner image, not redistributed here |
 | Depth Anything V2 small | Apache-2.0 | [onnx-community/depth-anything-v2-small](https://huggingface.co/onnx-community/depth-anything-v2-small) |

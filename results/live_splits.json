@@ -1,0 +1,144 @@
+{
+ "measured_at": "2026-12-13 12:05",
+ "duration_s": 120.0,
+ "splits": [
+  {
+   "split": "A",
+   "label": "A: detector CPU, depth GPU, Mirage CPU (2 cores)",
+   "seconds": 121.5,
+   "camera": {
+    "id": "test",
+    "name": "test clip (6 images)",
+    "kind": "test"
+   },
+   "camera_mode": [
+    1280,
+    720,
+    30,
+    "MJPG (test clip)"
+   ],
+   "camera_fps": 30.0,
+   "models": {
+    "detector": "NanoDet-m 320 (COCO, ncnn) CPU 2 threads",
+    "depth": "FastDepth 160x128 on the GPU (ncnn Vulkan)",
+    "mirage": "Mirage caption (CPU cores 2-3)"
+   },
+   "fps": {
+    "boxes": 11.96,
+    "depth": 3.1,
+    "captions": 0.25
+   },
+   "latency_ms": {
+    "detector": 77,
+    "depth": 300,
+    "mirage": 2524
+   },
+   "decode_ms": 6.7,
+   "cpu_per_core": [
+    83.3,
+    84.9,
+    64.4,
+    64.1
+   ],
+   "cpu_total": 74.2,
+   "temp_c": {
+    "mean": 68.6,
+    "max": 73.1
+   },
+   "rss_mb": 316,
+   "errors": {}
+  },
+  {
+   "split": "B",
+   "label": "B: all on CPU (Mirage 2 cores)",
+   "seconds": 121.8,
+   "camera": {
+    "id": "test",
+    "name": "test clip (6 images)",
+    "kind": "test"
+   },
+   "camera_mode": [
+    1280,
+    720,
+    30,
+    "MJPG (test clip)"
+   ],
+   "camera_fps": 30.0,
+   "models": {
+    "detector": "NanoDet-m 320 (COCO, ncnn) CPU 2 threads",
+    "depth": "FastDepth 160x128 on the CPU (ncnn, 1 thread)",
+    "mirage": "Mirage caption (CPU cores 2-3)"
+   },
+   "fps": {
+    "boxes": 2.41,
+    "depth": 12.39,
+    "captions": 0.25
+   },
+   "latency_ms": {
+    "detector": 411,
+    "depth": 59,
+    "mirage": 2650
+   },
+   "decode_ms": 7.2,
+   "cpu_per_core": [
+    99.8,
+    99.6,
+    74.2,
+    74.7
+   ],
+   "cpu_total": 87.1,
+   "temp_c": {
+    "mean": 67.1,
+    "max": 70.6
+   },
+   "rss_mb": 324,
+   "errors": {}
+  },
+  {
+   "split": "C",
+   "label": "C: detector GPU, depth + Mirage CPU",
+   "seconds": 121.4,
+   "camera": {
+    "id": "test",
+    "name": "test clip (6 images)",
+    "kind": "test"
+   },
+   "camera_mode": [
+    1280,
+    720,
+    30,
+    "MJPG (test clip)"
+   ],
+   "camera_fps": 30.0,
+   "models": {
+    "detector": "NanoDet-m 320 (COCO, ncnn) GPU",
+    "depth": "FastDepth 160x128 on the CPU (ncnn, 2 threads)",
+    "mirage": "Mirage caption (CPU cores 2-3)"
+   },
+   "fps": {
+    "boxes": 3.62,
+    "depth": 15.45,
+    "captions": 0.25
+   },
+   "latency_ms": {
+    "detector": 269,
+    "depth": 45,
+    "mirage": 2504
+   },
+   "decode_ms": 7.0,
+   "cpu_per_core": [
+    80.2,
+    79.4,
+    66.6,
+    67.3
+   ],
+   "cpu_total": 73.4,
+   "temp_c": {
+    "mean": 68.6,
+    "max": 72.5
+   },
+   "rss_mb": 333,
+   "errors": {}
+  }
+ ]
+}
