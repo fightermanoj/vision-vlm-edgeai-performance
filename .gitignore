@@ -2,3 +2,6 @@ venv/
 __pycache__/
 models/extra/
 results/*.jpg
+models/ei/
+config.json
+config.json.tmp

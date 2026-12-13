@@ -82,6 +82,17 @@ def load(key, threads=4):
     return infer
 
 
+def load_ncnn_cpu(threads=1):
+    """FastDepth 160x128 with ncnn on the CPU (the fd_gpu model and preprocessing, Vulkan off)."""
+    m = DEPTH_MODELS["fd_gpu"]
+    run = _ncnn(m["file"], threads, gpu=False)
+
+    def infer(rgb):
+        x = cv2.resize(rgb, m["size"]).astype(np.float32) / 255.0
+        return np.squeeze(run(np.ascontiguousarray(x, dtype=np.float32)))
+    return infer
+
+
 def colorize(depth, metric, size=(640, 480)):
     lo, hi = np.percentile(depth, 2), np.percentile(depth, 98)
     near = np.clip((depth - lo) / (hi - lo + 1e-6), 0, 1)

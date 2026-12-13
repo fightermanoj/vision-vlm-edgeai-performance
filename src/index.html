@@ -5,22 +5,32 @@
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#e4e2da;--acc:#d9822b;--good:#2f8f5b;--warn:#c0392b;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a988f;--line:#2e2d2a;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 16px}
-.wrap{max-width:1240px;margin:0 auto}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}
+.wrap{max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:12px}
 h1{font-size:22px;margin:0;letter-spacing:-.01em}
 .sub{color:var(--mute)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:6px}
 .dot.on{background:var(--good)}
-.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.banner{margin:0 0 12px;padding:10px 12px;border-radius:10px;font-weight:600}
+.banner.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);border:1px solid var(--warn)}
+.banner.info{background:color-mix(in srgb,var(--good) 15%,transparent);border:1px solid var(--good)}
+[hidden]{display:none!important}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
 @media (max-width:900px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .card h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px;font-weight:600}
 .stack{display:grid;gap:16px;align-content:start}
-.video{border-radius:8px;overflow:hidden;background:#000;aspect-ratio:4/3}.video.wide{aspect-ratio:8/3}
-.video img{width:100%;height:100%;object-fit:contain;display:block}
+.views{display:grid;grid-template-columns:1fr;gap:8px}.views.two{grid-template-columns:1fr 1fr}
+.view{border-radius:8px;overflow:hidden;background:#000;position:relative;display:flex;align-items:center;justify-content:center;min-height:200px}
+.view canvas,.view img.d{width:100%;height:auto;display:block}
+.view .tag{position:absolute;left:8px;top:6px;font-size:11px;color:#fff;background:#0009;padding:2px 6px;border-radius:4px}
+#src{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0}
+.caption{margin-top:8px;font-size:15px;min-height:24px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px}.row>.sub{width:84px;font-size:12px}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
-.pills button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit}
+.pills button,.btn{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit}
 .pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.go{background:var(--good);border-color:var(--good);color:#fff;font-weight:600}
+select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:340px}
 .run{border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;color:#fff;background:var(--good)}
 .run.stop{background:var(--warn)}.run:disabled{opacity:.5;cursor:default}
 .note{margin-top:10px;font-size:12px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
@@ -28,24 +38,47 @@ h1{font-size:22px;margin:0;letter-spacing:-.01em}
 .tile{border:1px solid var(--line);border-radius:10px;padding:10px}
 .tile .k{color:var(--mute);font-size:12px}.tile .v{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
 .tile .v small{font-size:12px;color:var(--mute);font-weight:500;margin-left:2px}
+.mtile{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.mtile .k{font-size:12px;color:var(--mute)}.mtile .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.mtile .v small{font-size:12px;color:var(--mute);font-weight:500;margin-left:2px}
 .core{display:grid;grid-template-columns:52px 1fr 100px;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:12px;color:var(--mute);margin-top:6px}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
 svg{width:100%;height:70px;display:block}
 .desc{font-size:15px;min-height:42px}
-pre{margin:0;max-height:280px;overflow:auto;font-size:12px;background:color-mix(in srgb,var(--line) 40%,transparent);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+pre{margin:0;max-height:240px;overflow:auto;font-size:12px;background:color-mix(in srgb,var(--line) 40%,transparent);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+.err{color:var(--warn);font-size:12px}
 </style></head><body><div class="wrap">
 <header><h1>Vision on Arduino UNO Q</h1>
 <button id="runbtn" class="run" onclick="toggle()" disabled>…</button>
 <span class="sub"><span id="dot" class="dot"></span><span id="status">connecting…</span></span></header>
+<div id="simwarn" class="banner warn" hidden>A GAJA Simulate is flying on this UNO Q (port 8100). Running the live models at the same time slows both down: stop one of them.</div>
+<div id="piwarn" class="banner info" hidden>Drone camera available. <button class="btn go" onclick="pick('auto')">Switch to the drone camera</button></div>
 <div class="grid">
  <div class="stack">
   <div class="card"><h2 id="camtitle">Live camera</h2>
-   <div class="video" id="video"><img src="/stream" alt="Live camera"></div>
+   <img id="src" src="/stream" alt="">
+   <div class="views" id="views">
+    <div class="view"><canvas id="cv" width="640" height="360"></canvas><span class="tag" id="camtag">camera</span></div>
+    <div class="view" id="dview" hidden><img class="d" id="dimg" alt="depth"><span class="tag" id="dtag">depth (bright = near)</span></div>
+   </div>
+   <div class="caption" id="caption" hidden></div>
    <div class="row"><span class="sub">Model</span><div class="pills" id="modes"></div></div>
-   <div class="row"><span class="sub">Rate limit</span><div class="pills" id="limits"></div></div></div>
-  <div class="card"><h2>Model output</h2><div class="desc" id="desc">Press Start to run the model.</div><pre id="json">—</pre></div>
+   <div class="row" id="limitrow"><span class="sub">Rate limit</span><div class="pills" id="limits"></div></div>
+   <div class="row" id="splitrow" hidden><span class="sub">Split</span><div class="pills" id="splits"></div></div>
+   <div class="row" id="detrow" hidden><span class="sub">Detector</span><div class="pills" id="dets"></div></div>
+   <div class="row"><span class="sub">Camera</span><select id="camsel" onchange="pick(this.value)"></select>
+    <span class="sub" id="cammode" style="width:auto"></span></div>
+   <div class="row"><span class="sub">Rotate</span><div class="pills" id="rots"></div>
+    <label class="sub" style="width:auto"><input type="checkbox" id="flip" onchange="setCam()"> flip</label></div>
+  </div>
+  <div class="card" id="outcard"><h2>Model output</h2><div class="desc" id="desc">Press Start to run the model.</div><pre id="json">—</pre></div>
  </div>
  <div class="stack">
+  <div class="card" id="livecard" hidden><h2>All models (live): per model</h2>
+   <div class="mtile"><div class="k" id="l_det">Detector</div><div class="v" id="v_det">–</div></div>
+   <div class="mtile"><div class="k" id="l_dep">Depth</div><div class="v" id="v_dep">–</div></div>
+   <div class="mtile"><div class="k" id="l_mir">Mirage caption</div><div class="v" id="v_mir">–</div></div>
+   <div class="sub" style="margin-top:8px" id="l_dec"></div><div class="err" id="l_err"></div></div>
   <div class="card"><h2>Live metrics</h2>
    <div class="tiles">
     <div class="tile"><div class="k">Target FPS</div><div class="v" id="target">–</div></div>
@@ -64,10 +97,13 @@ pre{margin:0;max-height:280px;overflow:auto;font-size:12px;background:color-mix(
 </div></div>
 <script>
 const $=id=>document.getElementById(id);
-let mode=null,limit=null,running=false;
-const post=url=>fetch(url,{method:'POST'}).then(tick);
+let M=null,mode=null,limit=null,running=false,camKey='',splitKey='',detKey='',rot=0,flip=false;
+const post=(url,body)=>fetch(url,{method:'POST',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined}).then(tick);
 const toggle=()=>post('/api/run/'+(running?'stop':'start'));
+const pick=v=>post('/api/camera/select',{choice:v});
+const setCam=r=>{if(r!=null)rot=r;post('/api/camera/settings',{rotate:rot,flip:$('flip').checked})};
 const unit=(v,u)=>v==null?'–':`${v}<small>${u}</small>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function spark(v){const s=$('spark');if(v.length<2){s.innerHTML='';return}
  const mx=Math.max(...v)*1.1,pts=v.map((y,i)=>`${i*300/(v.length-1)},${70-y/mx*70}`).join(' ');
  s.innerHTML=`<polyline fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/><text x="2" y="12" font-size="10" fill="var(--mute)">${Math.round(mx/1.1)} ms</text>`}
@@ -76,14 +112,56 @@ function describe(r){if(!r)return running?'Waiting for the first result…':'Pre
  const p=[];if(d.scene)p.push(Object.entries(d.scene).map(([k,v])=>`${k}: ${v}`).join(' · '));
  if(d.objects&&d.objects.length)p.push('Objects: '+d.objects.map(o=>`${o.name} (${(o.score||0).toFixed(2)})`).join(', '));
  return p.join('<br>')||'(no content)'}
-async function tick(){try{const m=await(await fetch('/api/metrics')).json();running=m.running;
+// ---- camera canvas: the raw MJPEG frame (rotated/flipped as set) plus the overlay, drawn in the browser
+function draw(){const img=$('src'),cv=$('cv'),g=cv.getContext('2d');
+ try{if(img.complete&&img.naturalWidth){const w=img.naturalWidth,h=img.naturalHeight,sw=rot%180?h:w,sh=rot%180?w:h;
+  if(cv.width!==sw||cv.height!==sh){cv.width=sw;cv.height=sh}
+  g.save();g.translate(sw/2,sh/2);g.rotate(rot*Math.PI/180);if(flip)g.scale(-1,1);g.drawImage(img,-w/2,-h/2);g.restore();
+  overlay(g,sw,sh)}}catch(e){}
+ requestAnimationFrame(draw)}
+function label(g,t,x,y,s){g.font=`${Math.round(14*s)}px system-ui,sans-serif`;const tw=g.measureText(t).width+8*s;
+ g.fillStyle='#ffc83c';g.fillRect(x,y-18*s,tw,18*s);g.fillStyle='#141414';g.fillText(t,x+4*s,y-5*s)}
+function overlay(g,w,h){if(!M||!running)return;const s=w/640;g.lineWidth=Math.max(2,2*s);g.strokeStyle='#ffc83c';
+ if(M.is_live&&M.live){for(const b of M.live.boxes){const [x,y,bw,bh]=b.box;g.strokeRect(x*w,y*h,bw*w,bh*h);label(g,`${b.name} ${b.score.toFixed(2)}`,x*w,Math.max(y*h,18*s),s)}}
+ const r=M.result;if(!r)return;const d=r.data;
+ if(d.depth){g.beginPath();g.moveTo(w/2-12*s,h/2);g.lineTo(w/2+12*s,h/2);g.moveTo(w/2,h/2-12*s);g.lineTo(w/2,h/2+12*s);g.stroke();
+  label(g,`centre ${d.depth.centre} ${d.depth.unit}`.trim(),w/2+14*s,h/2-6*s,s)}
+ for(const o of d.objects||[]){const m=o.mask;if(Array.isArray(m)&&m.length){const polys=Array.isArray(m[0])?m:[m];g.fillStyle='rgba(232,140,40,.3)';
+   for(const p of polys){if(p.length<6)continue;g.beginPath();for(let i=0;i+1<p.length;i+=2){const X=p[i]*w/1000,Y=p[i+1]*h/1000;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.closePath();g.fill()}}
+  const b=o.bbox;if(b&&b.length==4){g.strokeRect(b[0]*w/1000,b[1]*h/1000,(b[2]-b[0])*w/1000,(b[3]-b[1])*h/1000);label(g,`${o.name||'?'} ${(o.score||0).toFixed(2)}`,b[0]*w/1000,Math.max(b[1]*h/1000,18*s),s)}}}
+requestAnimationFrame(draw);
+setInterval(()=>{if(M&&running&&(M.is_depth||M.is_live))$('dimg').src='/api/depth.jpg?'+Date.now()},250);
+// ---- metrics poll
+async function tick(){try{const m=await(await fetch('/api/metrics')).json();M=m;running=m.running;
  if(m.mode!==mode){mode=m.mode;$('modes').innerHTML=Object.entries(m.modes).map(([k,l])=>`<button class="${k===m.mode?'on':''}" onclick="post('/api/mode/${k}')">${l}</button>`).join('')}
  if(m.limit!==limit){limit=m.limit;$('limits').innerHTML=m.limits.map(c=>`<button class="${c===m.limit?'on':''}" onclick="post('/api/limit/${c}')">${c==='off'?'Unlimited':c+' FPS'}</button>`).join('')}
+ const c=m.camera,ck=JSON.stringify([c.choice,c.cams.map(x=>x.id)]);
+ if(ck!==camKey){camKey=ck;$('camsel').innerHTML=[['auto','Auto (drone camera first, else C270)'],...c.cams.map(x=>[x.id,`${x.kind=='pi'?'Drone camera':x.kind=='c270'?'Logitech C270':'Camera'}: ${x.name}`]),['test','Test clip (no camera)']]
+  .map(([v,l])=>`<option value="${esc(v)}" ${v===c.choice?'selected':''}>${esc(l)}</option>`).join('')}
+ const st=c.settings||{rotate:0,flip:false};rot=st.rotate;flip=st.flip;$('flip').checked=flip;
+ $('rots').innerHTML=[0,90,180,270].map(r=>`<button class="${r===rot?'on':''}" onclick="setCam(${r})">${r}°</button>`).join('');
+ const src=c.source||{};
+ $('cammode').textContent=src.id?`${src.kind=='pi'?'drone camera':src.kind} · ${c.mode?c.mode[0]+'x'+c.mode[1]+' '+(c.mode[3]||'')+' @'+c.mode[2]:''}`:(running?'no camera open':'');
+ $('camtag').textContent=src.id?(src.kind=='pi'?'drone camera':src.kind=='test'?'test clip':src.kind=='c270'?'Logitech C270':'camera'):'camera';
+ $('piwarn').hidden=!c.pi_available||!running;$('simwarn').hidden=!(m.sim_active&&m.is_live&&running);
+ const L=m.live;$('livecard').hidden=!m.is_live;$('outcard').hidden=m.is_live;$('limitrow').hidden=m.is_live;$('splitrow').hidden=!m.is_live;$('detrow').hidden=!m.is_live;
+ const two=running&&(m.is_depth||m.is_live);$('dview').hidden=!two;$('views').className='views'+(two?' two':'');
+ if(L){if(L.split!==splitKey){splitKey=L.split;$('splits').innerHTML=Object.entries(L.splits).map(([k,l])=>`<button class="${k===L.split?'on':''}" onclick="post('/api/live/split/${k}')">${esc(l)}</button>`).join('')}
+  if(L.detector_key!==detKey){detKey=L.detector_key;$('dets').innerHTML=Object.entries(m.detectors).map(([k,l])=>`<button class="${k===L.detector_key?'on':''}" onclick="post('/api/live/detector/${k}')">${esc(l)}</button>`).join('')}
+  const S=L.stats,f=x=>x.fps?`${x.fps.toFixed(1)}<small>fps</small> · ${x.lat_ms}<small>ms</small>`:'–';
+  $('l_det').textContent=(L.labels.detector||'Detector (loading…)')+` · ${L.boxes.length} boxes`;$('v_det').innerHTML=f(S.detector);
+  $('l_dep').textContent=(L.labels.depth||'Depth (loading…)')+(L.depth?` · centre ${L.depth.centre_m} m (relative cue)`:'');$('v_dep').innerHTML=f(S.depth);
+  $('l_mir').textContent=L.labels.mirage+(L.caption_age_s!=null?` · ${L.caption_age_s} s ago`:'');$('v_mir').innerHTML=S.mirage.count?`${S.mirage.lat_ms}<small>ms per caption</small>`:'loading…';
+  $('l_dec').textContent=L.decode_ms!=null?`JPEG decode for the models (half size): ${L.decode_ms} ms`:'';
+  $('l_err').textContent=Object.entries(L.errors||{}).map(([k,v])=>`${k}: ${v}`).join(' | ');
+  $('caption').hidden=false;$('caption').innerHTML=L.caption?`<b>Mirage (hint only):</b> ${esc(L.caption)}`:'<span class="sub">Mirage caption every ~4 s (loading…)</span>';
+  $('camtitle').textContent='Camera + object boxes | FastDepth (bright = near)';
+ }else{$('caption').hidden=true;splitKey='';detKey='';$('camtitle').textContent=m.is_depth?'Live camera | depth map (bright = near, dark = far)':'Live camera'}
  const b=$('runbtn');b.disabled=!m.loaded;b.textContent=running?'■ Stop':'▶ Start';b.className='run'+(running?' stop':'');
  $('dot').className='dot'+(running?' on':'');
- $('status').textContent=m.error?'error: '+m.error:!m.loaded?'loading Mirage…':running?`running · ${m.count} results`:'stopped · camera off';
- $('video').className='video'+(m.is_depth?' wide':'');$('camtitle').textContent=m.is_depth?'Live camera | depth map (bright = near, dark = far)':'Live camera';
- $('target').innerHTML=m.target_fps||'∞';$('fps').innerHTML=running&&m.fps?m.fps.toFixed(2):'–';
+ $('status').textContent=m.error?'error: '+m.error:!m.loaded?'loading Mirage…':running?(m.is_live?`running all models · ${L&&L.running_s||0} s`:`running · ${m.count} results`):'stopped · camera off';
+ $('target').innerHTML=m.target_fps||(m.is_live?'live':'∞');
+ $('fps').innerHTML=m.is_live?(L&&L.stats.detector.fps?L.stats.detector.fps.toFixed(1):'–'):(running&&m.fps?m.fps.toFixed(2):'–');
  $('busy').innerHTML=unit(m.busy_pct!=null?m.busy_pct.toFixed(0):null,'%');$('cpu').innerHTML=unit(m.cpu_total!=null?m.cpu_total.toFixed(0):null,'%');
  $('lat').innerHTML=unit(m.lat_last,'ms');$('latavg').innerHTML=unit(m.lat_avg,'ms');$('rss').innerHTML=unit(m.rss_mb,'MB');
  $('temp').innerHTML=unit(m.temp_c&&m.temp_c.toFixed(1),'°C');$('camfps').innerHTML=m.cam_fps;

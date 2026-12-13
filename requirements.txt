@@ -7,3 +7,5 @@ psutil==7.2.2
 onnxruntime==1.32.0
 ai-edge-litert==2.4.1
 ncnn==1.0.20261020
+edge_impulse_linux==1.2.2
+six==1.17.0
