@@ -5,6 +5,11 @@
 > This experiment focused on two things running fully on the UNO Q, with no cloud:
 > a small vision-language model (Cactus **Mirage**) and **monocular depth estimation** from a single webcam.
 
+> [!NOTE]
+> This is an **inference test only**: speed (latency, FPS) and resource use (CPU, RAM, temperature) on the UNO Q.
+> It is **not** a model accuracy test. No accuracy or quality evaluation of the models has been done yet.
+> Comments on output quality below are informal observations from the live camera.
+
 ![FastDepth running on the UNO Q](images/depth_fastdepth.jpg)
 
 ## Setup
