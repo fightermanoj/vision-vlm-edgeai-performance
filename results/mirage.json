@@ -1,0 +1,114 @@
+{
+ "device": "Arduino UNO Q (QRB2210, 4x Cortex-A53 @2.0GHz, 3.6GB)",
+ "model": "Cactus Mirage 51.3M (2-bit, ~22MB)",
+ "cactus_version": "4.3.1",
+ "load_s": 1.53,
+ "rss_after_load_mb": 146.8,
+ "temp_start_c": 39.2,
+ "configs": [
+  {
+   "name": "full_640",
+   "input": "640x480",
+   "options": {},
+   "n": 20,
+   "lat_ms_mean": 3717,
+   "lat_ms_p50": 3626,
+   "lat_ms_p95": 4706,
+   "lat_ms_min": 2658,
+   "fps_model": 0.27,
+   "fps_pipeline": 0.27,
+   "cpu_pct_avg": 98.3,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 219.9,
+   "temp_c": 44.8,
+   "sample_output": "{\"scene\": {\"setting\": \"building interior\", \"lighting\": \"bright\", \"style\": \"photograph\"}, \"objects\": [{\"id\": 1, \"name\": \"sticker\", \"bbox\": [308, 62, 328, 129], \"score\": 0.407, \"mask\": [316, 64, 311, 68, 309, 78, 312, 89, 312, 120, 316, 125, 324, 125, 328, 120, 327, 78], \"position\": \"on gate\", \"description\": {\"color\": \"green\"}}, {\"id\": 2, \"name\": \"wooden wall\", \"bbox\": [0, 17, 691, 337], \"score\": 0."
+  },
+  {
+   "name": "full_320",
+   "input": "320x240",
+   "options": {},
+   "n": 20,
+   "lat_ms_mean": 3278,
+   "lat_ms_p50": 3210,
+   "lat_ms_p95": 4234,
+   "lat_ms_min": 2215,
+   "fps_model": 0.31,
+   "fps_pipeline": 0.3,
+   "cpu_pct_avg": 98.5,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 220.0,
+   "temp_c": 48.5,
+   "sample_output": "{\"scene\": {\"setting\": \"outdoors\", \"background\": \"wooden fence\", \"lighting\": \"natural\", \"style\": \"close-up\"}, \"objects\": [{\"id\": 1, \"name\": \"horse\", \"bbox\": [4, 3, 994, 992], \"score\": 0.904, \"mask\": [285, 3, 231, 36, 227, 47, 227, 57, 223, 66, 199, 80, 160, 78, 121, 84, 82, 78, 74, 83, 59, 101, 47, 109, 35, 127, 34, 141, 42, 151, 39, 161, 35, 168, 27, 171, 20, 170, 12, 182, 10, 193, 9, 255, 11, 286"
+  },
+  {
+   "name": "objects_only_640",
+   "input": "640x480",
+   "options": {
+    "sections": [
+     "objects"
+    ]
+   },
+   "n": 20,
+   "lat_ms_mean": 3710,
+   "lat_ms_p50": 3606,
+   "lat_ms_p95": 4821,
+   "lat_ms_min": 2860,
+   "fps_model": 0.27,
+   "fps_pipeline": 0.27,
+   "cpu_pct_avg": 98.2,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 220.0,
+   "temp_c": 43.2,
+   "sample_output": "{\"objects\": [{\"id\": 1, \"name\": \"wooden cabinet\", \"bbox\": [0, 17, 709, 421], \"score\": 0.384, \"mask\": [4, 22, 1, 26, 4, 47, 4, 64, 5, 47, 12, 43, 18, 57, 30, 68, 27, 74, 12, 74, 4, 68, 1, 78, 1, 141, 4, 162, 12, 160, 26, 172, 23, 182, 43, 195, 59, 198, 74, 207, 90, 209, 121, 220, 129, 227, 145, 232, 152, 237, 168, 240, 184, 250, 199, 251, 215, 259, 230, 261, 238, 269, 254, 273, 262, 279, 301, 292, 3"
+  },
+  {
+   "name": "objects_bbox_320",
+   "input": "320x240",
+   "options": {
+    "sections": [
+     "objects"
+    ],
+    "fields": [
+     "bbox",
+     "score"
+    ]
+   },
+   "n": 20,
+   "lat_ms_mean": 3168,
+   "lat_ms_p50": 3094,
+   "lat_ms_p95": 4207,
+   "lat_ms_min": 2532,
+   "fps_model": 0.32,
+   "fps_pipeline": 0.32,
+   "cpu_pct_avg": 99.3,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 220.0,
+   "temp_c": 43.9,
+   "sample_output": "{\"objects\": [{\"id\": 1, \"name\": \"wooden cabinet\", \"bbox\": [0, 14, 707, 383], \"score\": 0.399}, {\"id\": 2, \"name\": \"stove\", \"bbox\": [2, 154, 357, 578], \"score\": 0.315}, {\"id\": 3, \"name\": \"sink\", \"bbox\": [227, 506, 353, 640], \"score\": 0.402}, {\"id\": 4, \"name\": \"wall\", \"bbox\": [0, 0, 997, 1000], \"score\": 0.366}, {\"id\": 5, \"name\": \"wall\", \"bbox\": [669, 10, 1000, 995], \"score\": 0.394}, {\"id\": 6, \"name\": \""
+  },
+  {
+   "name": "caption_short_320",
+   "input": "320x240",
+   "options": {
+    "sections": [
+     "scene"
+    ],
+    "max_tokens": 32
+   },
+   "n": 20,
+   "lat_ms_mean": 1044,
+   "lat_ms_p50": 1042,
+   "lat_ms_p95": 1069,
+   "lat_ms_min": 1038,
+   "fps_model": 0.96,
+   "fps_pipeline": 0.96,
+   "cpu_pct_avg": 98.6,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 220.0,
+   "temp_c": 46.4,
+   "sample_output": "{\"scene\": {}}"
+  }
+ ],
+ "temp_end_c": 46.7,
+ "sys_mem_used_mb": 564
+}

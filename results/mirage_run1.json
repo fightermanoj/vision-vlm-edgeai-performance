@@ -1,0 +1,114 @@
+{
+ "device": "Arduino UNO Q (QRB2210, 4x Cortex-A53 @2.0GHz, 3.6GB)",
+ "model": "Cactus Mirage 51.3M (2-bit, ~22MB)",
+ "cactus_version": "4.3.1",
+ "load_s": 1.51,
+ "rss_after_load_mb": 146.4,
+ "temp_start_c": 35.1,
+ "configs": [
+  {
+   "name": "full_640",
+   "input": "640x480",
+   "options": {},
+   "n": 12,
+   "lat_ms_mean": 3051,
+   "lat_ms_p50": 3105,
+   "lat_ms_p95": 3552,
+   "lat_ms_min": 2665,
+   "fps_model": 0.33,
+   "fps_pipeline": 0.33,
+   "cpu_pct_avg": 97.4,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 219.5,
+   "temp_c": 40.1,
+   "sample_output": "{\"scene\": {\"setting\": \"building interior\", \"lighting\": \"bright\", \"style\": \"photograph\"}, \"objects\": [{\"id\": 1, \"name\": \"wall\", \"bbox\": [10, 8, 347, 989], \"score\": 0.523, \"mask\": [12, 10, 8, 16, 8, 984, 12, 990, 246, 990, 250, 984, 256, 953, 260, 891, 265, 870, 264, 828, 267, 776, 268, 766, 273, 755, 283, 661, 289, 630, 293, 578, 290, 557, 291, 536, 295, 526, 298, 484, 303, 474, 306, 443, 312, 422,"
+  },
+  {
+   "name": "full_320",
+   "input": "320x240",
+   "options": {},
+   "n": 12,
+   "lat_ms_mean": 2725,
+   "lat_ms_p50": 2721,
+   "lat_ms_p95": 2909,
+   "lat_ms_min": 2507,
+   "fps_model": 0.37,
+   "fps_pipeline": 0.37,
+   "cpu_pct_avg": 97.4,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 219.6,
+   "temp_c": 42.6,
+   "sample_output": "{\"scene\": {\"setting\": \"building exterior\", \"lighting\": \"daylight\", \"style\": \"photograph\"}, \"objects\": [{\"id\": 1, \"name\": \"wall\", \"bbox\": [7, 8, 350, 989], \"score\": 0.494, \"mask\": [12, 10, 8, 16, 8, 984, 12, 990, 246, 989, 250, 984, 252, 964, 257, 943, 259, 901, 265, 849, 266, 807, 267, 766, 274, 745, 288, 630, 292, 578, 290, 557, 291, 536, 296, 516, 298, 484, 303, 474, 306, 443, 312, 422, 314, 370"
+  },
+  {
+   "name": "objects_only_640",
+   "input": "640x480",
+   "options": {
+    "sections": [
+     "objects"
+    ]
+   },
+   "n": 12,
+   "lat_ms_mean": 2840,
+   "lat_ms_p50": 2843,
+   "lat_ms_p95": 2961,
+   "lat_ms_min": 2717,
+   "fps_model": 0.35,
+   "fps_pipeline": 0.35,
+   "cpu_pct_avg": 97.1,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 219.6,
+   "temp_c": 42.0,
+   "sample_output": "{\"objects\": [{\"id\": 1, \"name\": \"wall\", \"bbox\": [9, 7, 348, 990], \"score\": 0.536, \"mask\": [12, 10, 8, 16, 8, 984, 12, 990, 246, 989, 250, 984, 252, 964, 257, 943, 260, 891, 265, 859, 264, 828, 268, 766, 272, 755, 284, 661, 289, 630, 290, 599, 293, 578, 290, 557, 291, 536, 296, 526, 298, 484, 303, 474, 307, 443, 312, 422, 313, 391, 320, 339, 322, 286, 327, 255, 330, 182, 336, 161, 338, 109, 343, 78,"
+  },
+  {
+   "name": "objects_bbox_320",
+   "input": "320x240",
+   "options": {
+    "sections": [
+     "objects"
+    ],
+    "fields": [
+     "bbox",
+     "score"
+    ]
+   },
+   "n": 12,
+   "lat_ms_mean": 2521,
+   "lat_ms_p50": 2565,
+   "lat_ms_p95": 2599,
+   "lat_ms_min": 2378,
+   "fps_model": 0.4,
+   "fps_pipeline": 0.4,
+   "cpu_pct_avg": 98.8,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 219.6,
+   "temp_c": 43.5,
+   "sample_output": "{\"objects\": [{\"id\": 1, \"name\": \"wall\", \"bbox\": [7, 8, 350, 989], \"score\": 0.511}, {\"id\": 2, \"name\": \"door frame\", \"bbox\": [271, 6, 650, 989], \"score\": 0.429}, {\"id\": 3, \"name\": \"door handle\", \"bbox\": [426, 630, 470, 686], \"score\": 0.304}, {\"id\": 4, \"name\": \"door frame\", \"bbox\": [711, 385, 990, 973], \"score\": 0.344}]}"
+  },
+  {
+   "name": "caption_short_320",
+   "input": "320x240",
+   "options": {
+    "sections": [
+     "scene"
+    ],
+    "max_tokens": 32
+   },
+   "n": 12,
+   "lat_ms_mean": 1176,
+   "lat_ms_p50": 1176,
+   "lat_ms_p95": 1182,
+   "lat_ms_min": 1168,
+   "fps_model": 0.85,
+   "fps_pipeline": 0.85,
+   "cpu_pct_avg": 96.6,
+   "cpu_pct_max": 100.0,
+   "rss_peak_mb": 219.6,
+   "temp_c": 42.6,
+   "sample_output": "{\"scene\": {}}"
+  }
+ ],
+ "temp_end_c": 42.9,
+ "sys_mem_used_mb": 555
+}

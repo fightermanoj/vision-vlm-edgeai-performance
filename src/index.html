@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNO Q Vision Dashboard</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a64;--line:#e4e2da;--acc:#d9822b;--good:#2f8f5b;--warn:#c0392b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a988f;--line:#2e2d2a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 16px}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mute)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:6px}
+.dot.on{background:var(--good)}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px;font-weight:600}
+.stack{display:grid;gap:16px;align-content:start}
+.video{border-radius:8px;overflow:hidden;background:#000;aspect-ratio:4/3}.video.wide{aspect-ratio:8/3}
+.video img{width:100%;height:100%;object-fit:contain;display:block}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px}.row>.sub{width:84px;font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit}
+.pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.run{border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;color:#fff;background:var(--good)}
+.run.stop{background:var(--warn)}.run:disabled{opacity:.5;cursor:default}
+.note{margin-top:10px;font-size:12px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px}
+.tile .k{color:var(--mute);font-size:12px}.tile .v{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile .v small{font-size:12px;color:var(--mute);font-weight:500;margin-left:2px}
+.core{display:grid;grid-template-columns:52px 1fr 100px;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:12px;color:var(--mute);margin-top:6px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+svg{width:100%;height:70px;display:block}
+.desc{font-size:15px;min-height:42px}
+pre{margin:0;max-height:280px;overflow:auto;font-size:12px;background:color-mix(in srgb,var(--line) 40%,transparent);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+</style></head><body><div class="wrap">
+<header><h1>Vision on Arduino UNO Q</h1>
+<button id="runbtn" class="run" onclick="toggle()" disabled>…</button>
+<span class="sub"><span id="dot" class="dot"></span><span id="status">connecting…</span></span></header>
+<div class="grid">
+ <div class="stack">
+  <div class="card"><h2 id="camtitle">Live camera</h2>
+   <div class="video" id="video"><img src="/stream" alt="Live camera"></div>
+   <div class="row"><span class="sub">Model</span><div class="pills" id="modes"></div></div>
+   <div class="row"><span class="sub">Rate limit</span><div class="pills" id="limits"></div></div></div>
+  <div class="card"><h2>Model output</h2><div class="desc" id="desc">Press Start to run the model.</div><pre id="json">—</pre></div>
+ </div>
+ <div class="stack">
+  <div class="card"><h2>Live metrics</h2>
+   <div class="tiles">
+    <div class="tile"><div class="k">Target FPS</div><div class="v" id="target">–</div></div>
+    <div class="tile"><div class="k">Achieved FPS</div><div class="v" id="fps">–</div></div>
+    <div class="tile"><div class="k">Model busy</div><div class="v" id="busy">–</div></div>
+    <div class="tile"><div class="k">Total CPU</div><div class="v" id="cpu">–</div></div>
+    <div class="tile"><div class="k">Latency</div><div class="v" id="lat">–</div></div>
+    <div class="tile"><div class="k">Avg latency</div><div class="v" id="latavg">–</div></div>
+    <div class="tile"><div class="k">Process RAM</div><div class="v" id="rss">–</div></div>
+    <div class="tile"><div class="k">Temperature</div><div class="v" id="temp">–</div></div>
+    <div class="tile"><div class="k">Camera FPS</div><div class="v" id="camfps">–</div></div>
+   </div><div class="note" id="note" hidden></div></div>
+  <div class="card"><h2>Latency (ms)</h2><svg id="spark" viewBox="0 0 300 70" preserveAspectRatio="none"></svg></div>
+  <div class="card"><h2>CPU cores</h2><div id="cores"></div><div class="sub" style="margin-top:8px" id="mem"></div></div>
+ </div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id);
+let mode=null,limit=null,running=false;
+const post=url=>fetch(url,{method:'POST'}).then(tick);
+const toggle=()=>post('/api/run/'+(running?'stop':'start'));
+const unit=(v,u)=>v==null?'–':`${v}<small>${u}</small>`;
+function spark(v){const s=$('spark');if(v.length<2){s.innerHTML='';return}
+ const mx=Math.max(...v)*1.1,pts=v.map((y,i)=>`${i*300/(v.length-1)},${70-y/mx*70}`).join(' ');
+ s.innerHTML=`<polyline fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/><text x="2" y="12" font-size="10" fill="var(--mute)">${Math.round(mx/1.1)} ms</text>`}
+function describe(r){if(!r)return running?'Waiting for the first result…':'Press Start to run the model.';const d=r.data;
+ if(d.depth){const q=d.depth;return `<b>${q.model}</b> · centre <b>${q.centre} ${q.unit}</b> · range ${q.min} – ${q.max} ${q.unit}${q.unit?'':' (relative)'}`}
+ const p=[];if(d.scene)p.push(Object.entries(d.scene).map(([k,v])=>`${k}: ${v}`).join(' · '));
+ if(d.objects&&d.objects.length)p.push('Objects: '+d.objects.map(o=>`${o.name} (${(o.score||0).toFixed(2)})`).join(', '));
+ return p.join('<br>')||'(no content)'}
+async function tick(){try{const m=await(await fetch('/api/metrics')).json();running=m.running;
+ if(m.mode!==mode){mode=m.mode;$('modes').innerHTML=Object.entries(m.modes).map(([k,l])=>`<button class="${k===m.mode?'on':''}" onclick="post('/api/mode/${k}')">${l}</button>`).join('')}
+ if(m.limit!==limit){limit=m.limit;$('limits').innerHTML=m.limits.map(c=>`<button class="${c===m.limit?'on':''}" onclick="post('/api/limit/${c}')">${c==='off'?'Unlimited':c+' FPS'}</button>`).join('')}
+ const b=$('runbtn');b.disabled=!m.loaded;b.textContent=running?'■ Stop':'▶ Start';b.className='run'+(running?' stop':'');
+ $('dot').className='dot'+(running?' on':'');
+ $('status').textContent=m.error?'error: '+m.error:!m.loaded?'loading Mirage…':running?`running · ${m.count} results`:'stopped · camera off';
+ $('video').className='video'+(m.is_depth?' wide':'');$('camtitle').textContent=m.is_depth?'Live camera | depth map (bright = near, dark = far)':'Live camera';
+ $('target').innerHTML=m.target_fps||'∞';$('fps').innerHTML=running&&m.fps?m.fps.toFixed(2):'–';
+ $('busy').innerHTML=unit(m.busy_pct!=null?m.busy_pct.toFixed(0):null,'%');$('cpu').innerHTML=unit(m.cpu_total!=null?m.cpu_total.toFixed(0):null,'%');
+ $('lat').innerHTML=unit(m.lat_last,'ms');$('latavg').innerHTML=unit(m.lat_avg,'ms');$('rss').innerHTML=unit(m.rss_mb,'MB');
+ $('temp').innerHTML=unit(m.temp_c&&m.temp_c.toFixed(1),'°C');$('camfps').innerHTML=m.cam_fps;
+ const n=$('note');n.hidden=m.keeping_up==null;
+ if(m.keeping_up===false)n.textContent=`Can't reach ${m.target_fps} FPS: each result takes ${m.lat_avg} ms, so about ${(1000/m.lat_avg).toFixed(2)} FPS is the max.`;
+ if(m.keeping_up===true)n.textContent=`Holding ${m.target_fps} FPS. The model is idle ${(100-(m.busy_pct||0)).toFixed(0)}% of the time.`;
+ $('cores').innerHTML=m.cpu.map((c,i)=>`<div class="core">core ${i}<div class="bar"><i style="width:${c}%"></i></div>${c.toFixed(0)}% · ${m.freq_mhz[i]||'?'} MHz</div>`).join('');
+ $('mem').textContent=`System RAM ${m.mem_used_mb} / ${m.mem_total_mb} MB`;
+ spark(m.lat_hist);$('desc').innerHTML=describe(m.result);$('json').textContent=m.result?JSON.stringify(m.result.data,null,1):'—';
+}catch(e){$('dot').className='dot';$('status').textContent='disconnected'}}
+tick();setInterval(tick,1000);
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+ "mirage_alone_ms": 2953,
+ "mirage_alone_cpu_pct": 99.5,
+ "mirage_with_gpu_depth_ms": 2778,
+ "cpu_pct_together": 98.0,
+ "gpu_depth_ms_while_mirage": 282.2,
+ "gpu_depth_fps_while_mirage": 3.54
+}

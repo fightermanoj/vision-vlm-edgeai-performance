@@ -1,0 +1,57 @@
+[
+ {
+  "name": "midas_v21_small_256",
+  "input": "256x256",
+  "file_mb": 66.8,
+  "load_s": 0.58,
+  "lat_ms_mean": 696,
+  "lat_ms_min": 682,
+  "fps": 1.44,
+  "cpu_pct_avg": 97.9,
+  "rss_peak_mb": 217
+ },
+ {
+  "name": "depth_anything_v2_s_fp32_182x252",
+  "input": "252x182",
+  "file_mb": 99.1,
+  "load_s": 1.5,
+  "lat_ms_mean": 1358,
+  "lat_ms_min": 1319,
+  "fps": 0.74,
+  "cpu_pct_avg": 97.3,
+  "rss_peak_mb": 346
+ },
+ {
+  "name": "depth_anything_v2_s_int8_182x252",
+  "input": "252x182",
+  "file_mb": 27.3,
+  "load_s": 1.35,
+  "lat_ms_mean": 880,
+  "lat_ms_min": 874,
+  "fps": 1.14,
+  "cpu_pct_avg": 95.9,
+  "rss_peak_mb": 353
+ },
+ {
+  "name": "depth_anything_v2_s_fp32_364x490",
+  "input": "490x364",
+  "file_mb": 99.1,
+  "load_s": 1.43,
+  "lat_ms_mean": 6010,
+  "lat_ms_min": 5975,
+  "fps": 0.17,
+  "cpu_pct_avg": 96.6,
+  "rss_peak_mb": 520
+ },
+ {
+  "name": "depth_anything_v2_s_int8_364x490",
+  "input": "490x364",
+  "file_mb": 27.3,
+  "load_s": 1.38,
+  "lat_ms_mean": 4376,
+  "lat_ms_min": 4348,
+  "fps": 0.23,
+  "cpu_pct_avg": 95.4,
+  "rss_peak_mb": 645
+ }
+]
