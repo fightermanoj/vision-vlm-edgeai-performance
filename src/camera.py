@@ -23,7 +23,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(ROOT, "config.json")
-TEST_CLIP = os.environ.get("TEST_CLIP", os.path.join(ROOT, "images"))
+TEST_CLIP = os.environ.get("TEST_CLIP") or (os.path.join(ROOT, "models", "testclip") if os.path.isdir(os.path.join(ROOT, "models", "testclip")) else os.path.join(ROOT, "images"))
 
 # Preferred MJPEG modes per camera kind, best first (width, height, fps)
 MODES = {
@@ -219,7 +219,7 @@ class Capture(threading.Thread):
 
     def _run_test_clip(self) -> None:
         """Loop the JPEGs in TEST_CLIP (a folder) at 30 fps: a stand-in when no camera is plugged in."""
-        files = sorted(glob.glob(os.path.join(TEST_CLIP, "*.jpg")))
+        files = sorted(glob.glob(os.path.join(TEST_CLIP, "*.jpg")) + glob.glob(os.path.join(TEST_CLIP, "*.png")))
         if not files:
             raise RuntimeError(f"no test clip JPEGs in {TEST_CLIP}")
         frames = []

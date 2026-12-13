@@ -20,3 +20,10 @@ if command -v docker >/dev/null 2>&1 && docker image inspect ghcr.io/arduino/app
 else
   echo "App Lab ei-models-runner image not found: Edge Impulse detectors skipped (NanoDet still works)"
 fi
+
+# Test clip for the dashboard when no camera is plugged in: the README images plus two OpenCV sample photos
+# (people, a ball) so the object boxes have something to find.
+mkdir -p testclip
+cp -n ../images/*.jpg testclip/ 2>/dev/null || true
+[ -s testclip/messi5.jpg ] || curl -fsSL -o testclip/messi5.jpg https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/messi5.jpg || true
+[ -s testclip/basketball1.png ] || curl -fsSL -o testclip/basketball1.png https://raw.githubusercontent.com/opencv/opencv/4.x/samples/data/basketball1.png || true

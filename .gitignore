@@ -5,3 +5,4 @@ results/*.jpg
 models/ei/
 config.json
 config.json.tmp
+models/testclip/
